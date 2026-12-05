@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexlingo | Learn English Words</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">💬 Alexlingo</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="#">Saved</a>
+      <a href="#">Testing</a>
+      <a href="#">My Path</a>
+    </nav>
+  </header>
+
+  <main>
+    <form id="search-form" class="search-form">
+      <label for="search-input" class="sr-only">Search a word</label>
+      <input type="text" id="search-input" placeholder="Search a word..." required />
+      <button type="submit">🔍</button>
+    </form>
+
+    <p id="message" class="message"></p>
+
+    <section id="word-result" class="card hide"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Alexlingo · WDD 330 · Alex Condori Molle</p>
+  </footer>
+</body>
+</html>
