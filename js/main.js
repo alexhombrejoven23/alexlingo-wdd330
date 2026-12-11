@@ -7,8 +7,8 @@ import {
   isSaved,
   toggleSaved,
 } from "./utils.mjs";
-
 import { renderWordOfTheDay } from "./WordOfTheDay.mjs";
+import { getSuggestions } from "./DatamuseAPI.mjs";
 
 const form = qs("#search-form");
 const input = qs("#search-input");
@@ -27,14 +27,37 @@ async function searchWord(word) {
   try {
     const wordData = await getWord(word);
     renderWord(wordData);
-    addToHistory(wordData); 
+    addToHistory(wordData);
   } catch (error) {
     if (error.message === "not-found") {
       showMessage(`Sorry, "${word}" was not found. Check the spelling and try again.`);
+      showSuggestions(word);
     } else {
       showMessage("Something went wrong. Please try again later.");
     }
   }
+}
+
+async function showSuggestions(word) {
+  const suggestions = await getSuggestions(word);
+  if (suggestions.length === 0) return;
+
+  const message = qs("#message");
+  message.insertAdjacentHTML(
+    "beforeend",
+    `<span class="suggestions">Did you mean:
+      ${suggestions
+        .map((s) => `<button type="button" class="suggestion-btn" data-word="${s}">${s}</button>`)
+        .join("")}
+    </span>`
+  );
+
+  message.querySelectorAll(".suggestion-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      input.value = button.dataset.word;
+      searchWord(button.dataset.word);
+    });
+  });
 }
 
 function renderWord(data) {

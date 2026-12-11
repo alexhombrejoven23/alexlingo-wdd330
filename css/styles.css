@@ -327,3 +327,25 @@ button:active {
     transition: none !important;
   }
 }
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--dark);
+}
+
+.suggestion-btn {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.suggestion-btn:hover {
+  background-color: var(--primary);
+  color: var(--white);
+}
