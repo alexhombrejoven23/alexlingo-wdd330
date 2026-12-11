@@ -8,6 +8,8 @@ import {
   toggleSaved,
 } from "./utils.mjs";
 
+import { renderWordOfTheDay } from "./WordOfTheDay.mjs";
+
 const form = qs("#search-form");
 const input = qs("#search-input");
 const resultSection = qs("#word-result");
@@ -81,3 +83,5 @@ if (wordFromUrl) {
   input.value = wordFromUrl;
   searchWord(wordFromUrl);
 }
+
+window.addEventListener("load", renderWordOfTheDay);

@@ -254,3 +254,76 @@ button:hover {
 .empty {
   color: var(--neutral);
 }
+
+.word-of-day {
+  margin-top: 1.5rem;
+  border-left: 6px solid var(--accent);
+}
+
+.wod-label {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.wod-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wod-link:hover {
+  text-decoration: underline;
+}
+
+.search-form input {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.search-form input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.25);
+}
+
+button {
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#word-result:not(.hide),
+.word-of-day:not(.hide),
+.word-item {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
